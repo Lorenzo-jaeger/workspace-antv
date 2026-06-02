@@ -1,63 +1,55 @@
-# Antigravity Workspace - Guia de Arquitetura e Organização
+# workspace-antv
 
-Este repositório foi estruturado utilizando princípios de desenvolvimento orientados a agentes (Agentic IDE) e Separação de Conceitos (SoC). Este documento descreve detalhadamente o papel de cada pasta e arquivo no ambiente, servindo de guia tanto para **desenvolvedores humanos** quanto para **modelos de Inteligência Artificial** que operem neste workspace.
+Este repositório é o workspace pessoal do desenvolvedor **Lorenzo Jaeger**, estruturado especificamente para a **organização, gerenciamento e desenvolvimento de projetos e microsserviços individuais** utilizando automações baseadas em agentes no Antigravity IDE.
+
+A arquitetura do ambiente foi planejada para isolar projetos individuais de suas respectivas ferramentas, habilidades e configurações de contexto de IA, aplicando as melhores práticas de Separação de Conceitos (SoC) e eficiência de desenvolvimento (DX).
 
 ---
 
-## 1. Arquitetura de Diretórios
+## 1. Estrutura do Workspace
 
-A estrutura organizacional do workspace é composta pelas seguintes pastas principais:
+Este repositório está organizado da seguinte forma:
 
 ```text
 /workspace
-├── .antigravity/            # Configurações globais do ambiente e comportamento do IDE
-│   ├── system-rules.md     # Regras globais de conduta e padrões para as LLMs
-│   └── tools.json          # Registro de ferramentas personalizadas e servidores MCP
+├── .antigravity/            # Configurações globais do ambiente de desenvolvimento e agentes
+│   ├── system-rules.md     # Regras de comportamento globais (incluindo persona e segurança)
+│   └── tools.json          # Cadastro de ferramentas personalizadas e servidores MCP
 │
-├── .skills/                # Habilidades personalizadas, scripts e automações (Livre Uso)
-│   ├── core/               # Scripts globais, helpers de terminal e automações de SO
-│   ├── code-generation/    # Templates estruturados de código, prompts e boilerplates
-│   └── integrations/       # Conexões externas (AWS, WhatsApp, BI, Webhooks)
+├── .skills/                # Habilidades personalizadas, scripts locais e boilerplates
+│   ├── core/               # Scripts locais utilitários de sistema e automação Git
+│   ├── code-generation/    # Boilerplates e templates estruturados de geração de código
+│   └── integrations/       # Configurações e guias para conexão com APIs externas (AWS, WhatsApp)
 │
-├── .mcp/                   # Model Context Protocol - Servidores de contexto locais
+├── .mcp/                   # Model Context Protocol - Servidores locais de contexto
 │
 └── projects/               # Diretório raiz para projetos, microsserviços e apps individuais
 ```
 
 ---
 
-## 2. Descrição das Pastas e Seus Propósitos
+## 2. Propósito dos Diretórios
 
-### 📂 `.antigravity/` (Configurações do IDE)
-Esta pasta armazena o cérebro operacional do IDE. Ela dita as regras de como os agentes autônomos devem agir e quais ferramentas têm disponíveis.
-*   [system-rules.md](file:///home/celjaeger/.gemini/antigravity-ide/scratch/workspace/.antigravity/system-rules.md): Define princípios de design limpo, otimização de tokens (evitar leitura desnecessária de arquivos) e padrões estéticos. **Todos os agentes devem ler este arquivo antes de trabalhar.**
-*   [tools.json](file:///home/celjaeger/.gemini/antigravity-ide/scratch/workspace/.antigravity/tools.json): Declaração de ferramentas personalizadas e registro de servidores MCP que estendem as capacidades originais do modelo.
+### 📁 `.antigravity/` (Configuração do IDE)
+*   **[system-rules.md](file:///.antigravity/system-rules.md)**: Dita as regras globais de postura, comunicação e fluxo de versionamento Git do agente de IA, garantindo que o desenvolvimento siga o fluxo correto e com segurança de credenciais.
+*   **[tools.json](file:///.antigravity/tools.json)**: Registra os servidores MCP e ferramentas customizadas ativas no IDE.
 
-### 📂 `.skills/` (Habilidades do Usuário e Scripts Reutilizáveis)
-Esta pasta é **de livre uso do usuário**. Qualquer script, atalho, automação ou template que você queira disponibilizar no workspace para facilitar o seu trabalho (ou para que o agente utilize sob demanda) deve ser colocado aqui. Ela se divide em:
+### 📁 `.skills/` (Habilidades do Usuário)
+*   *Livre uso do desenvolvedor* para criar e guardar automações que simplificam o desenvolvimento.
+*   **`core/`**: Scripts executáveis no SO, como automações de commit e push local.
+*   **`code-generation/`**: Templates e boilerplates para criação ágil de módulos, classes e testes.
+*   **`integrations/`**: Configurações de conexões de infraestrutura, bancos de dados, chaves de API e webhooks.
 
-*   📂 **`core/`**: Destinada a ferramentas executáveis e utilitários globais do sistema.
-    *   *Exemplos de uso:* Scripts bash para automação de commits padronizados no Git (Conventional Commits), scripts de backup, helpers de limpeza de cache local, configuradores de ambiente.
-*   📂 **`code-generation/`**: Contém templates estruturados e prompts de geração de código.
-    *   *Exemplos de uso:* Estruturas prontas de arquivos (boilerplates) para novas classes, configurações do Docker, arquivos de testes unitários ou padrões de arquitetura (Clean Architecture, DDD, MVC). Os agentes de IA usam estes templates para gerar código idêntico ao padrão desejado pelo projeto.
-*   📂 **`integrations/`**: Centraliza rotinas, documentações rápidas, payloads e scripts de integração com plataformas externas.
-    *   *Exemplos de uso:* Configurações de conexão para serviços em nuvem (ex: AWS CLI profiles, Buckets S3), webhooks e payloads estruturados para a API do WhatsApp Business, conexões com banco de dados de Business Intelligence (BI) e telemetria.
+### 📁 `.mcp/` (Model Context Protocol)
+*   Armazena e gerencia servidores locais que conectam fontes de dados ao IDE. Ao passar as configurações ou chaves de acesso no `tools.json`, a LLM assume o papel de executar as chamadas do protocolo de forma nativa e segura.
 
-### 📂 `.mcp/` (Model Context Protocol)
-Esta pasta é dedicada à integração com o **Model Context Protocol (MCP)**.
-*   **O que é e para que serve:** O MCP permite conectar fontes de dados externas e utilitários do sistema operacional de forma que o desenvolvedor precise apenas definir a configuração estruturada (JSON) ou fornecer chaves de API/credenciais no [tools.json](file:///home/celjaeger/.gemini/antigravity-ide/scratch/workspace/.antigravity/tools.json).
-*   **Papel da LLM:** Uma vez configurado o servidor MCP correspondente em `.mcp/` e declarado no `.antigravity/tools.json`, **a própria LLM (o modelo de IA) fica encarregada de executar as chamadas, interpretar os dados e gerenciar a execução** em segundo plano. Não há necessidade de criar códigos ad-hoc manuais de integração de APIs para o agente usar seus dados.
-
-### 📂 `projects/` (Projetos e Aplicações)
-Aqui reside o código-fonte real das suas aplicações, serviços e microsserviços. Cada projeto dentro deste diretório é isolado.
-*   **Isolamento:** Cada projeto (`projects/meu-app-1/`) pode conter sua própria pilha tecnológica (ex: React, Python, Node, Go) e suas próprias dependências.
-*   **Contexto Específico:** Para que os agentes programem corretamente no projeto, recomenda-se criar uma subpasta local `.antigravity/` dentro do diretório do projeto contendo um arquivo `project-rules.md`. Isso permite que o agente siga regras específicas de arquitetura local sem misturar com outros projetos.
+### 📁 `projects/` (Projetos Individuais)
+*   Diretório destinado aos seus códigos-fonte reais de trabalho. Cada projeto em `projects/` deve possuir sua pasta própria, seu `README.md` de escopo técnico local e regras locais em `.antigravity/project-rules.md` caso necessite de regras de stack específicas.
 
 ---
 
-## 3. Diretrizes de Trabalho (Como Agentes e Humanos Devem Agir)
+## 3. Diretrizes de Segurança
 
-1.  **Antes de começar a codificar**: Sempre analise as regras globais descritas em [.antigravity/system-rules.md](file:///home/celjaeger/.gemini/antigravity-ide/scratch/workspace/.antigravity/system-rules.md).
-2.  **Economia de Contexto (Tokens)**: Não leia arquivos inteiros de projetos se puder usar comandos de busca indexada (`grep_search` ou `grep`). Otimize as buscas para evitar poluição do contexto operacional das LLMs.
-3.  **Habilidades Novas**: Se você criar uma rotina de automação no terminal que planeja usar mais vezes, adicione um script correspondente em `.skills/core/`. Desta forma, na próxima execução, qualquer modelo de IA poderá rodar o script diretamente em vez de recriar os comandos.
-4.  **Criação de Projetos**: Ao iniciar um projeto em `projects/`, lembre-se de escrever um `README.md` detalhando a stack do projeto, comandos de build e portas locais utilizadas para facilitar a inicialização de tarefas pelo agente.
+*   **Vazamento de Credenciais**: Nunca commite tokens, segredos, senhas ou arquivos `.env` diretamente nas pastas deste repositório.
+*   Use sempre o arquivo `.env` local para guardar variáveis de ambiente, o qual já está listado no `.gitignore` para proteção automática.
+*   Caso precise declarar variáveis públicas de exemplo, adicione-as ao `.env.example`.
