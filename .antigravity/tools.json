@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "$GITHUB_PERSONAL_ACCESS_TOKEN"
+      }
+    }
+  },
+  "customTools": [
+    {
+      "name": "project_validator",
+      "description": "Valida a estrutura de diretórios e padrões de arquivos do projeto ativo.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "projectPath": {
+            "type": "string",
+            "description": "Caminho absoluto para o diretório do projeto."
+          }
+        },
+        "required": ["projectPath"]
+      }
+    }
+  ]
+}
